@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FnB Western African Food Trading cc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#0a5c3a; --indigo-2:#008751; --gold:#fcd116; --leaf:#008751; --red:#a80f1f; --black:#111111;
+  --paper:#fbf7ee; --ink:#1b1b22; --muted:#585866; --card:#ffffff; --line:#e3dcc9;
+  --on-indigo:#fbf7ee;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#0e1a13;--ink:#f1ede2;--muted:#b4c4ba;--card:#15261c;--line:#264434;--indigo:#06341f;--indigo-2:#008751;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0e1a13;--ink:#f1ede2;--muted:#b4c4ba;--card:#15261c;--line:#264434;--indigo:#06341f;--indigo-2:#008751;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{background:var(--indigo);color:var(--on-indigo)}
+.stripe{position:relative}
+.ghana{height:30px;background:linear-gradient(to bottom,#ce1126 0 33.3%,#fcd116 33.3% 66.6%,#006b3f 66.6%)}
+.ghana::after{content:"\2605";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:20px;line-height:1;color:#111}
+.naija{height:22px;background:linear-gradient(to right,#008751 0 33.3%,#ffffff 33.3% 66.6%,#008751 66.6%)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;text-decoration:none}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--gold)}
+.hero{background:var(--indigo);color:var(--on-indigo);padding:56px 0 72px;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle at 20px 20px,rgba(242,182,50,.18) 3px,transparent 4px),radial-gradient(circle at 0 0,rgba(242,182,50,.10) 8px,transparent 9px);
+  background-size:40px 40px}
+.hero h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.02;font-weight:800;margin:0 0 20px;max-width:14ch;letter-spacing:-.02em}
+.hero p{max-width:52ch;font-size:1.15rem;margin:0 0 28px;color:#e6e2d4}
+.btn{display:inline-block;background:var(--gold);color:#1b1b22;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:999px;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor;margin-left:10px}
+/* the stall board: the memorable element */
+.board{margin-top:44px;display:flex;flex-wrap:wrap;gap:10px}
+.board span{background:rgba(251,247,238,.1);border:1px solid rgba(251,247,238,.28);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.95rem}
+section{padding:68px 0}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:58ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cat{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:6px;padding:22px}
+.cat:nth-child(3n+2){border-left-color:var(--leaf)}
+.cat:nth-child(3n){border-left-color:var(--indigo-2)}
+.cat h3{margin:0 0 8px;font-size:1.2rem}
+.cat ul{margin:0;padding-left:18px;color:var(--muted)}
+.band{background:var(--red);color:#fff}
+.band .lead{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.facts h3{margin:0 0 6px;color:var(--gold);font-size:1.1rem}
+.facts p{margin:0;color:#fff}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;gap:16px;max-width:640px}
+label{font-weight:600;display:grid;gap:6px;font-size:.95rem}
+input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.btn.alt{margin:10px 0 0}}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+footer{background:var(--black);border-top:6px solid var(--gold);color:var(--on-indigo);padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer p{margin:4px 0;color:#d9d5c6}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="stripe ghana" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">FnB Western African Food Trading cc</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why FnB</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>The taste of West Africa, delivered to your door.</h1>
+    <p>We supply authentic West African groceries, spices and staples to households, restaurants and shops across South Africa.</p>
+    <a class="btn" href="#order">Place an order</a>
+    <a class="btn alt" href="https://wa.me/27821234567?text=Hi%20FnB%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp us</a>
+    <a class="btn alt" href="#products">See what we stock</a>
+    <div class="board" aria-label="Popular products">
+      <span>Garri</span><span>Egusi</span><span>Palm oil</span><span>Fufu flour</span><span>Stockfish</span><span>Suya spice</span><span>Plantain</span><span>Yam</span><span>Ogbono</span><span>Crayfish</span>
+    </div>
+  </div>
+</div>
+
+<div class="stripe naija" aria-hidden="true"></div>
+<section id="products">
+  <div class="wrap">
+    <h2>What we stock</h2>
+    <p class="lead">Everyday cooking staples from Nigeria, Ghana and across West Africa. Ask us if you need something that isn’t listed.</p>
+    <div class="grid">
+      <div class="cat"><h3>Flours and swallows</h3><ul><li>Garri</li><li>Fufu and pounded yam flour</li><li>Amala and semolina</li><li>Cassava and plantain flour</li></ul></div>
+      <div class="cat"><h3>Soup ingredients</h3><ul><li>Egusi and ogbono</li><li>Dried leaves and okra</li><li>Locust beans (iru)</li><li>Palm nut cream</li></ul></div>
+      <div class="cat"><h3>Spices and seasoning</h3><ul><li>Suya spice</li><li>Scotch bonnet and pepper blends</li><li>Maggi cubes</li><li>Curry and thyme</li></ul></div>
+      <div class="cat"><h3>Fish and protein</h3><ul><li>Stockfish</li><li>Dried and smoked fish</li><li>Crayfish</li><li>Dried meat (kpomo)</li></ul></div>
+      <div class="cat"><h3>Oils and beans</h3><ul><li>Red palm oil</li><li>Groundnut oil</li><li>Black-eyed beans</li><li>Rice for jollof</li></ul></div>
+      <div class="cat"><h3>Fresh and frozen</h3><ul><li>Yam and plantain</li><li>Cassava</li><li>Frozen leaves and peppers</li><li>Snacks such as chin chin</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="band">
+  <div class="wrap">
+    <h2>Why shop with FnB</h2>
+    <p class="lead">A registered South African close corporation built around one job: getting familiar food to the people who miss it.</p>
+    <div class="facts">
+      <div><h3>Authentic products</h3><p>Sourced for the flavours people grew up with.</p></div>
+      <div><h3>Retail and wholesale</h3><p>Small baskets for home, bulk orders for restaurants and shops.</p></div>
+      <div><h3>Reliable delivery</h3><p>Tell us where you are and we will confirm how we can get it to you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2>Place an order</h2>
+    <p class="lead">Fill in the form and send it on WhatsApp. We will reply to confirm availability, price and delivery.</p>
+    <form id="orderForm">
+      <div class="row">
+        <label>Your name<input id="name" required autocomplete="name"></label>
+        <label>Phone number<input id="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label>Order type
+          <select id="type"><option>Home order</option><option>Restaurant or shop (wholesale)</option></select>
+        </label>
+        <label>Delivery area<input id="area" placeholder="Suburb and city" autocomplete="address-level2"></label>
+      </div>
+      <label>What would you like?<textarea id="items" rows="4" required placeholder="e.g. 2 x 5kg garri, 1 x 1L red palm oil, 500g egusi"></textarea></label>
+      <button class="btn" type="submit">Send order on WhatsApp</button>
+      <p class="note" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <strong>FnB Western African Food Trading cc</strong>
+    <p>Phone / WhatsApp: <span id="ph">+27 00 000 0000</span></p>
+    <p>Email: <span id="em">info@example.co.za</span></p>
+    <p>Address: Street, Suburb, City, South Africa</p>
+    <p>Trading hours: Monday to Saturday, 08:00 to 17:00</p>
+    <p>© <span id="yr">2026</span> FnB Western African Food Trading cc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// EDIT THESE: your real details (WhatsApp number in international format, digits only)
+var WHATSAPP = "27717228324";
+var PHONE_DISPLAY = "+27634658687";
+var EMAIL = "rubinamoyakhe@gmail.com";
+
+document.getElementById("ph").textContent = PHONE_DISPLAY;
+document.getElementById("em").textContent = EMAIL;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+document.getElementById("orderForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var g = function (id) { return document.getElementById(id).value.trim(); };
+  var msg = "New order for FnB Western African Food Trading\n" +
+    "Name: " + g("name") + "\nPhone: " + g("phone") + "\nType: " + g("type") +
+    "\nArea: " + (g("area") || "Not given") + "\nItems: " + g("items");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  document.getElementById("status").textContent = "WhatsApp opened with your order. Press send to finish.";
+});
+</script>
+</body>
+</html>
